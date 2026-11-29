@@ -1,6 +1,11 @@
 'use strict'
 
+const { createHash } = require('node:crypto')
+
 const AjvReference = Symbol.for('fastify.ajv-compiler.reference')
+// Pool keys longer than this are stored as a hash, so the pool doesn't keep
+// a copy of all the external schemas in memory for every Ajv instance
+const MAX_POOL_KEY_LENGTH = 1024
 const ValidatorCompiler = require('./lib/validator-compiler')
 const SerializerCompiler = require('./lib/serializer-compiler')
 
@@ -58,6 +63,7 @@ function AjvCompiler (opts) {
  * so two different configurations could share the same key. Instead:
  * - a function or a non-plain object is identified by reference;
  * - a RegExp is identified by its source and flags.
+ * Keys longer than MAX_POOL_KEY_LENGTH are replaced by their sha256 digest.
  * @returns {function} (externalSchemas, options) => string | undefined.
  * It returns undefined when the options can't be serialized (e.g. circular references):
  * in that case the Ajv instance must not be cached.
@@ -95,7 +101,11 @@ function buildPoolKeyGenerator () {
     try {
       const externals = JSON.stringify(externalSchemas)
       const ajvConfig = JSON.stringify(options, replacer)
-      return `${externals}${ajvConfig}`
+      const key = `${externals}${ajvConfig}`
+      // A base64 digest never starts with `{` like a JSON key, so the two can't collide
+      return key.length > MAX_POOL_KEY_LENGTH
+        ? createHash('sha256').update(key).digest('base64')
+        : key
     } catch {
       return undefined
     }

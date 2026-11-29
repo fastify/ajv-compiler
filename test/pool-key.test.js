@@ -153,3 +153,19 @@ test('pool - not serializable serializer options are not cached', t => {
   t.assert.notStrictEqual(serializer1, serializer2)
   t.assert.strictEqual(serializer1({ schema: { properties: { a: { type: 'string' } } } })({ a: 'x' }), '{"a":"x"}')
 })
+
+test('pool - long keys are hashed and still share equal configurations', t => {
+  const factory = AjvCompiler()
+  const buildExternals = (description) => ({
+    big: { $id: 'big', type: 'string', description }
+  })
+  const longText = 'x'.repeat(2048)
+
+  const compiler1 = factory(buildExternals(longText), { customOptions: {} })
+  const compiler2 = factory(buildExternals(longText), { customOptions: {} })
+  const compiler3 = factory(buildExternals(longText + 'y'), { customOptions: {} })
+
+  t.assert.strictEqual(compiler1, compiler2, 'equal external schemas share the instance')
+  t.assert.notStrictEqual(compiler1, compiler3, 'different external schemas get a new instance')
+  t.assert.strictEqual(compiler1({ schema: { $ref: 'big#' } })('a string'), true)
+})
