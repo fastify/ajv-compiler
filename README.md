@@ -228,8 +228,16 @@ Every Validator Compiler produced has a dedicated AJV instance, so this factory 
 
 The variables involved to choose if a Validator Compiler can be reused are:
 
-- the AJV configuration: it is [one per server](https://fastify.dev/docs/latest/Reference/Server/#ajv)
+- the AJV configuration: the `mode`, `customOptions`, `plugins` and `onCreate` options
 - the external JSON schemas: once a new schema is added to a fastify's context, calling `fastify.addSchema()`, it will cause a new AJV initialization
+
+Two configurations share the same AJV instance only when they are equal:
+
+- functions (such as `onCreate`, the `plugins` and any function in `customOptions`) and class instances are compared by reference
+- `RegExp` values are compared by their source and flags
+- any other value is compared by its JSON serialization
+
+If the options can't be serialized (e.g. they contain circular references), the AJV instance is not reused.
 
 
 ## License
