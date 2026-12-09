@@ -13,6 +13,7 @@ This allows the user to decide which version of AJV to use in their Fastify-base
 
 | `@fastify/ajv-compiler` | `ajv` | Default in `fastify` |
 |------------------------:|------:|---------------------:|
+|                    v5.x |  v8.x |                 ^6.x |
 |                    v4.x |  v8.x |                 ^5.x |
 |                    v3.x |  v8.x |                 ^4.x |
 |                    v2.x |  v8.x |                    - |
