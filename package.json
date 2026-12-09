@@ -1,6 +1,6 @@
 {
   "name": "@fastify/ajv-compiler",
-  "version": "4.0.9",
+  "version": "5.0.0",
   "description": "Build and manage the AJV instances for the fastify framework",
   "main": "index.js",
   "type": "commonjs",
