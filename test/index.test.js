@@ -261,11 +261,11 @@ test('JTD MODE', async t => {
 
     const app = fastify({
       jsonShorthand: false,
-      ajv: {
-        customOptions: { },
-        mode: 'JTD'
-      },
       schemaController: {
+        validatorOptions: {
+          customOptions: { },
+          mode: 'JTD'
+        },
         compilersFactory: {
           buildValidator: factory
         }
