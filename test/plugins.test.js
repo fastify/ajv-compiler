@@ -197,8 +197,8 @@ function buildApplication (ajvOptions) {
   const factory = AjvCompiler()
 
   const app = fastify({
-    ajv: ajvOptions,
     schemaController: {
+      validatorOptions: ajvOptions,
       compilersFactory: {
         buildValidator: factory
       }
