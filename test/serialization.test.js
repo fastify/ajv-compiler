@@ -81,11 +81,11 @@ test('fastify integration within JTD serializer', async t => {
 
   const app = fastify({
     jsonShorthand: false,
-    ajv: {
-      customOptions: { },
-      mode: 'JTD'
-    },
     schemaController: {
+      validatorOptions: {
+        customOptions: { },
+        mode: 'JTD'
+      },
       compilersFactory: {
         buildValidator: factoryValidator,
         buildSerializer: factorySerializer
@@ -158,11 +158,11 @@ test('fastify integration and cached serializer', async t => {
 
   const app = fastify({
     jsonShorthand: false,
-    ajv: {
-      customOptions: { },
-      mode: 'JTD'
-    },
     schemaController: {
+      validatorOptions: {
+        customOptions: { },
+        mode: 'JTD'
+      },
       compilersFactory: {
         buildValidator: factoryValidator,
         buildSerializer: factorySerializer
@@ -247,11 +247,11 @@ test('fastify integration within JTD serializer and custom options', async t => 
 
   const app = fastify({
     jsonShorthand: false,
-    serializerOpts: {
-      allErrors: true,
-      logger: 'wrong-value'
-    },
     schemaController: {
+      serializerOptions: {
+        allErrors: true,
+        logger: 'wrong-value'
+      },
       compilersFactory: {
         buildSerializer: factorySerializer
       }
