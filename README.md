@@ -56,8 +56,10 @@ If you need to configure the `ajv-formats` plugin you can do it using the standa
 
 ```js
 const app = fastify({
-  ajv: {
-    plugins: [[require('ajv-formats'), { mode: 'fast' }]]
+  schemaController: {
+    validatorOptions: {
+      plugins: [[require('ajv-formats'), { mode: 'fast' }]]
+    }
   }
 })
 ```
@@ -71,10 +73,12 @@ using the `onCreate` option in the Fastify configuration that accepts a synchron
 
 ```js
 const app = fastify({
-  ajv: {
-    onCreate: (ajv) => {
-      // Modify the ajv instance as you need.
-      ajv.addFormat('myFormat', (data) => typeof data === 'string')
+  schemaController: {
+    validatorOptions: {
+      onCreate: (ajv) => {
+        // Modify the ajv instance as you need.
+        ajv.addFormat('myFormat', (data) => typeof data === 'string')
+      }
     }
   }
 })
@@ -91,11 +95,11 @@ const factory = require('@fastify/ajv-compiler')()
 
 const app = fastify({
   jsonShorthand: false,
-  ajv: {
-    customOptions: { }, // additional JTD options
-    mode: 'JTD'
-  },
   schemaController: {
+    validatorOptions: {
+      customOptions: { }, // additional JTD options
+      mode: 'JTD'
+    },
     compilersFactory: {
       buildValidator: factory
     }
@@ -115,11 +119,11 @@ const factorySerializer = require('@fastify/ajv-compiler')({ jtdSerializer: true
 
 const app = fastify({
   jsonShorthand: false,
-  ajv: {
-    customOptions: { }, // additional JTD options
-    mode: 'JTD'
-  },
   schemaController: {
+    validatorOptions: {
+      customOptions: { }, // additional JTD options
+      mode: 'JTD'
+    },
     compilersFactory: {
       buildValidator: factoryValidator,
       buildSerializer: factorySerializer
